@@ -4,6 +4,23 @@ foundryLab is a Microsoft Foundry experiment hub. It builds small, evaluated
 agents to compare Foundry with alternatives such as custom Azure agents and
 Copilot Studio.
 
+## Solution flow
+
+The implemented Lab Memory experiment tests whether an answer can be traced
+back to the lab's documents. The other roadmap agents are not on this path.
+
+```mermaid
+flowchart TD
+    Docs["Ingest the configured source documents"] --> Index["Foundry file-search index"]
+    Ask["Ask the Lab Memory agent a question"] --> Search["Look for supporting passages"]
+    Index --> Search
+    Search --> Answer["Return an answer with any source citations"]
+    Answer -->|Evaluation run| Check["Compare answers and citations with expected evidence"]
+```
+
+Follow [ingestion](agents/labMemoryAgent/src/ingest.py), [questions](agents/labMemoryAgent/src/ask.py)
+and the [evaluation runner](agents/labMemoryAgent/evals/run_eval.py).
+
 ## Research question
 
 foundryLab supports the nauroLabs question **"Can a company run itself?"** by
