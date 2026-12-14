@@ -18,11 +18,11 @@ from openai.types.chat import ChatCompletion, ChatCompletionMessageParam
 
 LOG = logging.getLogger(__name__)
 RATES = {
-    "gpt-4o-mini": (0.15, 0.60),
     "gpt-6-luna": (0.10, 0.50),
     "gpt-6-sol": (2.00, 10.00),
 }
-# gpt-4o-mini retires 2027-04-14: comparable on explicit request only, never by default.
+# RATES keys are the only --deployments choices; the retiring gpt-4o-mini deployment was
+# deleted on 2026-12-14, so it is refused before any call.
 DEFAULT_DEPLOYMENTS = ("gpt-6-luna", "gpt-6-sol")
 OUTPUT_LIMIT = 1024
 
