@@ -63,6 +63,24 @@ class ContractGraderTests(unittest.TestCase):
         )
         self.assertIn("gpt-6-luna", mod.DEFAULT_DEPLOYMENTS)
 
+    def test_deleted_deployment_is_refused_before_contacting_provider(self) -> None:
+        # The gpt-4o, gpt-4o-mini and gpt-4.1 deployments were deleted on 2026-12-14.
+        import contextlib
+        import io
+        from unittest.mock import patch
+
+        argv = [
+            "evaluate_model_refresh.py", "--endpoint", "https://example.openai.azure.com",
+            "--output", "unused.json", "--deployments", "gpt-4o-mini",
+        ]
+        stderr = io.StringIO()
+        with patch.object(sys, "argv", argv), patch.object(
+            mod, "AzureCliCredential", side_effect=AssertionError("provider contacted"),
+        ), contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as raised:
+            mod.main()
+        self.assertEqual(raised.exception.code, 2)
+        self.assertIn("invalid choice: 'gpt-4o-mini'", stderr.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

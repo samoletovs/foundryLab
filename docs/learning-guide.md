@@ -121,8 +121,9 @@ Azure Subscription
             │    ├── Connections         ← link to AI Search / Blob / others
             │    └── Evaluations / Datasets
             └── Model deployments        ← the LLM brains, attached to the account
-                 ├── gpt-4o-mini
-                 ├── gpt-4o
+                 ├── gpt-6-luna
+                 ├── gpt-6-sol
+                 ├── gpt-transcribe
                  └── text-embedding-3-large
 ```
 
@@ -184,11 +185,12 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = {
 }
 
 // 3. Each model deployment is a child of the account
+//    (main.bicep takes these values from parameters; shown as deployed today)
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   parent: aiServices
-  name: 'gpt-4o-mini'
-  sku: { name: 'GlobalStandard'; capacity: 200 }
-  properties: { model: { format: 'OpenAI'; name: 'gpt-4o-mini'; version: '2024-07-18' } }
+  name: 'gpt-6-luna'
+  sku: { name: 'GlobalStandard'; capacity: 250 }
+  properties: { model: { format: 'OpenAI'; name: 'gpt-6-luna'; version: '2026-09-22' } }
 }
 ```
 
@@ -221,7 +223,7 @@ idle. The capacity number is a throttle ceiling, not a commitment.
 
 | Customer scenario | Recommended approach |
 |---|---|
-| Pilot / POC | Single `S0` account, single project, `gpt-4o-mini` only. Hard-cap capacity at e.g. 100K TPM until usage data exists. |
+| Pilot / POC | Single `S0` account, single project, `gpt-6-luna` only. Hard-cap capacity at e.g. 100K TPM until usage data exists. |
 | Multi-business-unit | One account, one project per business unit. RBAC at the project scope keeps data plane isolated. |
 | Regulated / data residency | Use Foundry **Standard setup** (your own AI Search and Blob Storage), or pin all resources to a specific region with a private endpoint. |
 | Production rollout | Bicep + `azd` for the lifecycle. Diagnostic settings on day 1. Budget alerts at the resource group. |

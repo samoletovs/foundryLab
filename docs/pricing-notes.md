@@ -24,15 +24,16 @@ capacity 100 and Sol 50; this allocates quota without a fixed idle inference
 charge. As of 2026-11-09 Luna is 250 (live and in `main.bicep`) and Sol is
 still 50: a 15-question lab-memory eval on Sol returned HTTP 429 on 2 questions
 at that capacity.
-Supported old deployments remain explicit rollback options during verification.
+The old `gpt-4o`, `gpt-4o-mini` and `gpt-4.1` deployments were deleted on
+2026-12-14, so they are no longer rollback options.
 Use `scripts/evaluate_model_refresh.py` for bounded synthetic JSON and tool
 compatibility checks. A five-case smoke gate is not evidence of better product
 quality; compare real task fixtures before expanding a premium workload.
 
 Live migration checks found that Sol function tools on Chat Completions require
 `reasoning_effort='none'`; use `low` only for pure synthesis. Both use
-`max_completion_tokens`. GPT-4o-mini transcription is pinned to `2025-12-15`,
-not the retiring `2025-03-20` version.
+`max_completion_tokens`. Speech-to-text moved from `gpt-4o-mini-transcribe` to
+`gpt-transcribe` (`2026-07-28`) on 2026-12-14, and the old deployment was deleted.
 
 ## Estimated baselines (before measurement)
 

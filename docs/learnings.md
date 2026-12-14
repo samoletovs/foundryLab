@@ -394,4 +394,6 @@ the eval.
 lab-memory's
 latest live version stays v1 (`gpt-4o-mini`, retires 2027-04-14) until someone
 runs `provision.py`, the only code path that publishes a version; merging the
-branch changes nothing live.
+branch changes nothing live. (2026-12-14: `provision.py` published v2 on
+`gpt-6-luna`, and the `gpt-4o-mini` deployment was deleted the same day, so v1
+can no longer run.)
