@@ -39,7 +39,7 @@ param premiumChatModelVersion string = '2026-09-22'
 @maxValue(2000)
 param premiumChatModelCapacity int = 50
 
-@description('Speech-to-text model: gpt-transcribe replaces gpt-4o-mini-transcribe, which retires 2027-06-15')
+@description('Speech-to-text model; the previous 2025-12-15 transcription model retires 2027-06-15')
 param transcriptionModelName string = 'gpt-transcribe'
 
 @description('Pin the GA transcription version (GA until 2028-02-01)')
