@@ -14,8 +14,8 @@ param premiumChatModelName = 'gpt-6-sol'
 param premiumChatModelVersion = '2026-09-22'
 param premiumChatModelCapacity = 50
 
-param transcriptionModelName = 'gpt-4o-mini-transcribe'
-param transcriptionModelVersion = '2025-12-15'
+param transcriptionModelName = 'gpt-transcribe'
+param transcriptionModelVersion = '2026-07-28'
 
 param embedModelName = 'text-embedding-3-large'
 param embedModelVersion = '1'

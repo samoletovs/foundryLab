@@ -272,7 +272,8 @@ class ClassicApiRemovedTests(unittest.TestCase):
         self.assertEqual(offenders, [])
 
 
-RETIRING = re.compile(r"gpt-4o(?!-mini-transcribe)|gpt-4\.1")
+# gpt-4o-mini-transcribe (retires 2027-06-15) is covered too; gpt-transcribe replaced it.
+RETIRING = re.compile(r"gpt-4o|gpt-4\.1")
 
 
 class Gpt6LunaMigrationTests(unittest.TestCase):

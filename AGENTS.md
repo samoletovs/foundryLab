@@ -40,8 +40,11 @@ Foundry agent with its own purpose, deployment, and evaluation suite.
   $10/month incremental inference within the lab's $80/credit-cycle ceiling.
 - `gpt-4o-mini` and `gpt-4.1` retire on 2027-04-14. Until then they are rollback-only
   (lab-memory v1 is `gpt-4o-mini`); no new code, default, or test may target them.
-- Speech-to-text uses `gpt-4o-mini-transcribe` (`2025-12-15`); never pick its retiring
-  `2025-03-20` version. The idle Whisper `001` deployment was deleted on 2026-12-14
+- Speech-to-text uses `gpt-transcribe` (`2026-07-28`, GA until 2028-02-01) at capacity 5,
+  half of the subscription's 10-unit swedencentral quota; the personal-agents account
+  uses the other 5. Its response reports usage as audio seconds, not tokens.
+  `gpt-4o-mini-transcribe` (`2025-12-15`) retires on 2027-06-15; no new code, default or
+  test may target it. The idle Whisper `001` deployment was deleted on 2026-12-14
   after every consumer had moved (nauroLabs-github#447); do not redeploy Whisper.
 - Run `scripts/evaluate_model_refresh.py` only with synthetic fixtures and its cost ceiling;
   the five-case gate proves compatibility, not superiority on customer workloads.
