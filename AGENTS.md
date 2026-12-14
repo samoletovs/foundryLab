@@ -39,7 +39,8 @@ Foundry agent with its own purpose, deployment, and evaluation suite.
 - Shared deployments are pay-per-token, not free. The approved pilot targets at most
   $10/month incremental inference within the lab's $80/credit-cycle ceiling.
 - `gpt-4o-mini` and `gpt-4.1` retire on 2027-04-14. Until then they are rollback-only
-  (lab-memory v1 is `gpt-4o-mini`); no new code, default, or test may target them.
+  (lab-memory v1 is `gpt-4o-mini`; v2 on `gpt-6-luna` has been the latest version since
+  2026-12-14); no new code, default, or test may target them.
 - Speech-to-text uses `gpt-transcribe` (`2026-07-28`, GA until 2028-02-01) at capacity 5,
   half of the subscription's 10-unit swedencentral quota; the personal-agents account
   uses the other 5. Its response reports usage as audio seconds, not tokens.
