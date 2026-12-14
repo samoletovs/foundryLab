@@ -39,11 +39,11 @@ param premiumChatModelVersion string = '2026-09-22'
 @maxValue(2000)
 param premiumChatModelCapacity int = 50
 
-@description('Supported speech-to-text replacement for Whisper 001')
-param transcriptionModelName string = 'gpt-4o-mini-transcribe'
+@description('Speech-to-text model: gpt-transcribe replaces gpt-4o-mini-transcribe, which retires 2027-06-15')
+param transcriptionModelName string = 'gpt-transcribe'
 
-@description('Pin the supported transcription version, not the retiring 2025-03-20 version')
-param transcriptionModelVersion string = '2025-12-15'
+@description('Pin the GA transcription version (GA until 2028-02-01)')
+param transcriptionModelVersion string = '2026-07-28'
 
 @description('Embedding model used by RAG-style agents (e.g. labMemoryAgent)')
 param embedModelName string = 'text-embedding-3-large'
@@ -193,7 +193,9 @@ resource transcriptionDeployment 'Microsoft.CognitiveServices/accounts/deploymen
   name: transcriptionModelName
   sku: {
     name: 'GlobalStandard'
-    capacity: 1
+    // 5 requests/minute. The subscription's swedencentral gpt-transcribe quota is 10,
+    // shared with the personal-agents account (5).
+    capacity: 5
   }
   properties: {
     model: {
